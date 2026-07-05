@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>El-burrito</title>
+<style>
+  :root {
+    --tortilla: #f3d9a4;
+    --tortilla-dark: #e0b872;
+    --bean: #6b3f2a;
+    --rice: #fff9ec;
+    --hot: #ff5e3a;
+    --guac: #7cb518;
+    --bg1: #ff9a3c;
+    --bg2: #ff6a88;
+    --bg3: #6a5aff;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
+  }
+
+  body {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--bg1), var(--bg2) 50%, var(--bg3));
+    background-size: 400% 400%;
+    animation: gradientShift 12s ease infinite;
+  }
+
+  @keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* Floating confetti / sparkles */
+  .sparkle {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: floatUp linear infinite;
+    pointer-events: none;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.9; }
+    90% { opacity: 0.9; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+  }
+
+  .content {
+    position: relative;
+    z-index: 5;
+    text-align: center;
+    padding: 2rem;
+  }
+
+  .burrito-wrap {
+    display: inline-block;
+    animation: wiggle 3.5s ease-in-out infinite;
+    filter: drop-shadow(0 20px 25px rgba(0,0,0,0.25));
+  }
+
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(-4deg) translateY(0); }
+    50% { transform: rotate(4deg) translateY(-12px); }
+  }
+
+  svg#burrito { width: 220px; height: auto; }
+
+  h1 {
+    margin-top: 1.2rem;
+    font-size: clamp(2rem, 7vw, 4.2rem);
+    color: #fff;
+    text-shadow:
+      0 2px 0 rgba(0,0,0,0.15),
+      0 8px 25px rgba(0,0,0,0.25);
+    letter-spacing: 1px;
+    animation: popIn 0.9s cubic-bezier(.34,1.56,.64,1) both;
+  }
+
+  h1 .wave {
+    display: inline-block;
+    animation: waveText 2.5s ease-in-out infinite;
+  }
+
+  @keyframes waveText {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(-6deg); }
+  }
+
+  @keyframes popIn {
+    0% { transform: scale(0.4) rotate(-8deg); opacity: 0; }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  }
+
+  p.subtitle {
+    margin-top: 0.6rem;
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    color: rgba(255,255,255,0.92);
+    text-shadow: 0 2px 8px rgba(0,0,0,0.25);
+  }
+</style>
+</head>
+<body>
+
+<div class="content">
+  <div class="burrito-wrap">
+    <svg id="burrito" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <!-- back tortilla flap -->
+      <ellipse cx="100" cy="100" rx="95" ry="55" fill="var(--tortilla-dark)"/>
+      <!-- filling stripe -->
+      <rect x="15" y="80" width="170" height="40" rx="20" fill="var(--rice)"/>
+      <rect x="15" y="88" width="170" height="10" fill="var(--bean)"/>
+      <rect x="20" y="102" width="160" height="8" fill="var(--guac)"/>
+      <circle cx="60" cy="106" r="4" fill="var(--hot)"/>
+      <circle cx="90" cy="98" r="4" fill="var(--hot)"/>
+      <circle cx="130" cy="104" r="4" fill="var(--hot)"/>
+      <circle cx="150" cy="96" r="3.5" fill="var(--hot)"/>
+      <!-- front tortilla wrap -->
+      <path d="M10,100 C10,60 45,35 100,35 C155,35 190,60 190,100 C190,140 155,165 100,165 C45,165 10,140 10,100 Z"
+            fill="var(--tortilla)" opacity="0.97"/>
+      <!-- fold lines -->
+      <path d="M25,70 C60,50 140,50 175,70" stroke="var(--tortilla-dark)" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.6"/>
+      <path d="M25,130 C60,150 140,150 175,130" stroke="var(--tortilla-dark)" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.6"/>
+      <!-- cute face -->
+      <circle cx="78" cy="95" r="6" fill="#3a2418"/>
+      <circle cx="122" cy="95" r="6" fill="#3a2418"/>
+      <circle cx="80" cy="93" r="2" fill="#fff"/>
+      <circle cx="124" cy="93" r="2" fill="#fff"/>
+      <path d="M85,115 Q100,128 115,115" stroke="#3a2418" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <ellipse cx="65" cy="108" rx="7" ry="4" fill="#ff8fa3" opacity="0.6"/>
+      <ellipse cx="135" cy="108" rx="7" ry="4" fill="#ff8fa3" opacity="0.6"/>
+    </svg>
+  </div>
+
+  <h1>Hey, I&rsquo;m <span class="wave">El&#8209;burrito</span> <span class="wave" style="animation-delay:0.3s">🌯</span></h1>
+  <p class="subtitle">Wrapped up and ready to roll.</p>
+</div>
+
+<script>
+  // Generate floating confetti sparkles
+  const colors = ['#fff9ec', '#ffd166', '#ff8fa3', '#7cb518', '#ff5e3a', '#ffffff'];
+  const container = document.body;
+  const count = 40;
+
+  for (let i = 0; i < count; i++) {
+    const s = document.createElement('div');
+    s.className = 'sparkle';
+    const size = 4 + Math.random() * 10;
+    s.style.width = size + 'px';
+    s.style.height = size + 'px';
+    s.style.left = Math.random() * 100 + 'vw';
+    s.style.background = colors[Math.floor(Math.random() * colors.length)];
+    const duration = 6 + Math.random() * 10;
+    s.style.animationDuration = duration + 's';
+    s.style.animationDelay = (Math.random() * duration) + 's';
+    container.appendChild(s);
+  }
+</script>
+
+</body>
+</html>
